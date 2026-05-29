@@ -692,3 +692,12 @@ async function deleteUser(username) {
     let users = await getUsersDB(); users = users.filter(u => u && u.username !== username); await saveUsersDB(users);
     const session = getCurrentUser(); if (session && session.username === username) { localStorage.removeItem('currentUser'); checkUserSession(); }
 }
+// --- ЭКСПОРТ ФУНКЦИЙ В ГЛОБАЛЬНУЮ ОБЛАСТЬ (ДЛЯ ONCLICK В HTML) ---
+window.confirmMultiDateSelection = confirmMultiDateSelection;
+window.closeModal = closeModal;
+window.openAuthModal = openAuthModal;
+window.filterAdminUsers = filterAdminUsers;
+window.deleteUser = deleteUser;
+
+// Если у тебя есть еще функции сохранения или другие кнопки, добавь их по аналогии:
+// window.имяФункции = имяФункции;
